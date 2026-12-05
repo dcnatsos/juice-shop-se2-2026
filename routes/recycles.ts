@@ -22,5 +22,12 @@ export const getRecycleItem = () => (req: Request, res: Response) => {
 
 export const blockRecycleItems = () => (req: Request, res: Response) => {
   const errMsg = { err: 'Sorry, this endpoint is not supported.' }
+  try {
+    if (errMsg.hasOwnProperty('err')) {
+      return res.send(utils.queryResultToJson(errMsg))
+    }
+  } catch (e) {
+    throw e
+  }
   return res.send(utils.queryResultToJson(errMsg))
 }

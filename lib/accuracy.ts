@@ -39,8 +39,8 @@ export const getFindItAttempts = (challengeKey: ChallengeKey) => {
 }
 
 function totalAccuracy (phase: Phase) {
-  let sumAccuracy = 0
-  let totalSolved = 0
+  let sumAccuracy: number = 0
+  let totalSolved: number = 0
   Object.entries(solves).forEach(([key, value]) => {
     if (value[phase]) {
       sumAccuracy += 1 / value.attempts[phase]
@@ -51,7 +51,7 @@ function totalAccuracy (phase: Phase) {
 }
 
 function calculateAccuracy (challengeKey: ChallengeKey, phase: Phase) {
-  let accuracy = 0
+  let accuracy: number = 0
   if (solves[challengeKey][phase]) {
     accuracy = 1 / solves[challengeKey].attempts[phase]
   }

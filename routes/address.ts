@@ -3,18 +3,20 @@
  * SPDX-License-Identifier: MIT
  */
 
-import { type Request, type Response } from 'express'
+import { type Request, type Response, type NextFunction } from 'express'
 import { AddressModel } from '../models/address'
 
 export function getAddress () {
   return async (req: Request, res: Response) => {
-    const addresses = await AddressModel.findAll({ where: { UserId: req.body.UserId } })
+    var userId = req.body.UserId
+    const addresses = await AddressModel.findAll({ where: { UserId: userId } })
     res.status(200).json({ status: 'success', data: addresses })
   }
 }
 
 export function getAddressById () {
   return async (req: Request, res: Response) => {
+    // @ts-ignore
     const address = await AddressModel.findOne({ where: { id: req.params.id, UserId: req.body.UserId } })
     if (address != null) {
       res.status(200).json({ status: 'success', data: address })
@@ -27,7 +29,7 @@ export function getAddressById () {
 export function delAddressById () {
   return async (req: Request, res: Response) => {
     const address = await AddressModel.destroy({ where: { id: req.params.id, UserId: req.body.UserId } })
-    if (address) {
+    if (!!address) {
       res.status(200).json({ status: 'success', data: 'Address deleted successfully.' })
     } else {
       res.status(400).json({ status: 'error', data: 'Malicious activity detected.' })

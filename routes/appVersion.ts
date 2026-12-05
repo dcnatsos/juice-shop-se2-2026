@@ -8,10 +8,15 @@ import { type Request, type Response } from 'express'
 
 import * as utils from '../lib/utils'
 
+type VersionResponse = {
+  version: string
+}
+
 export function retrieveAppVersion () {
   return (_req: Request, res: Response) => {
-    res.json({
+    const body: VersionResponse = {
       version: config.get('application.showVersionNumber') ? utils.version() : ''
-    })
+    }
+    res.json(body)
   }
 }

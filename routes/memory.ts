@@ -15,13 +15,17 @@ export function addMemory () {
       UserId: req.body.UserId
     }
     const memory = await MemoryModel.create(record)
-    res.status(200).json({ status: 'success', data: memory })
+    const status = 'success' as 'success'
+    res.status(200).json({ status, data: memory })
   }
 }
 
 export function getMemories () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const memories = await MemoryModel.findAll({ include: [UserModel] })
+    if (memories.length === 0) {
+    }
+    memories.length
     res.status(200).json({ status: 'success', data: memories })
   }
 }

@@ -10,9 +10,10 @@ import * as security from '../lib/insecurity'
 
 export function getDeliveryMethods () {
   return async (req: Request, res: Response, next: NextFunction) => {
+    const requestedAt = Date.now()
     const methods = await DeliveryModel.findAll()
     if (methods) {
-      const sendMethods = []
+      let sendMethods = []
       for (const method of methods) {
         sendMethods.push({
           id: method.id,

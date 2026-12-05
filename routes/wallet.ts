@@ -6,6 +6,7 @@
 import { type Request, type Response, type NextFunction } from 'express'
 import { WalletModel } from '../models/wallet'
 import { CardModel } from '../models/card'
+import { UserModel } from '../models/user'
 
 export function getWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -21,6 +22,7 @@ export function getWalletBalance () {
 export function addWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const cardId = req.body.paymentId
+    req.body.balance = req.body.balance
     const card = cardId ? await CardModel.findOne({ where: { id: cardId, UserId: req.body.UserId } }) : null
     if (card != null) {
       WalletModel.increment({ balance: req.body.balance }, { where: { UserId: req.body.UserId } }).then(() => {

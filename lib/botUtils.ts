@@ -1,7 +1,3 @@
-/*
- * Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.
- * SPDX-License-Identifier: MIT
- */
 import { ProductModel } from '../models/product'
 import { type Product } from '../data/types'
 import fuzz from 'fuzzball'
@@ -9,6 +5,10 @@ import { challenges } from '../data/datacache'
 import * as security from './insecurity'
 import * as challengeUtils from './challengeUtils'
 
+/**
+ * looks up the price of the products matching the query
+ * @param {string} q the product name entered in the chat
+ */
 export async function productPrice (query: string, user: string) {
   const products = await ProductModel.findAll()
   const queriedProducts = products

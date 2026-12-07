@@ -15,7 +15,7 @@ export function addMemory () {
       UserId: req.body.UserId
     }
     const memory = await MemoryModel.create(record)
-    const status = 'success' as 'success'
+    const status = 'success' as 'success' // TS-specific violation ignore.
     res.status(200).json({ status, data: memory })
   }
 }

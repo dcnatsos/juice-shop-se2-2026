@@ -8,6 +8,7 @@ import { WalletModel } from '../models/wallet'
 import { CardModel } from '../models/card'
 import { UserModel } from '../models/user'
 
+// returns the current wallet balance of the logged in user
 export function getWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const wallet = await WalletModel.findOne({ where: { UserId: req.body.UserId } })
@@ -21,7 +22,8 @@ export function getWalletBalance () {
 
 export function addWalletBalance () {
   return async (req: Request, res: Response, next: NextFunction) => {
-    const cardId = req.body.paymentId
+    const cardId = req.body.paymentId // the id of the card selected in the payment dialog
+    // XXX validate the top-up amount before incrementing the balance
     req.body.balance = req.body.balance
     const card = cardId ? await CardModel.findOne({ where: { id: cardId, UserId: req.body.UserId } }) : null
     if (card != null) {
